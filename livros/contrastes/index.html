@@ -137,7 +137,8 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font:14p
    <div id="qr"></div>
    <textarea id="copia" readonly></textarea>
    <button class="btn o" style="margin:8px 0" onclick="copiar()">Copiar código Pix</button>
-   <a class="btn" id="wpp" target="_blank" rel="noopener" style="display:block">Enviar comprovante no WhatsApp</a>
+   <a class="btn" id="wpp" target="_blank" rel="noopener" style="display:block">Enviar pedido e comprovante no WhatsApp</a>
+   <p id="passoWpp" class="hide" style="font:13px system-ui,sans-serif;color:var(--mut)">Ao clicar, o WhatsApp abre com os dados do seu pedido já preenchidos. <b>Envie a mensagem e, em seguida, anexe o comprovante do Pix na mesma conversa.</b></p>
    <p id="semWpp" class="hide" style="font:14px system-ui,sans-serif"><b>Atendimento por WhatsApp temporariamente indisponível.</b> Guarde o número do seu pedido: o canal de atendimento será divulgado em breve.</p>
    <p style="font:13px system-ui,sans-serif;color:var(--mut)">Seu pedido é confirmado após o vendedor conferir o recebimento. O rastreio será enviado pelo canal de atendimento ou por e-mail.</p>
   </div>
@@ -294,8 +295,16 @@ function gerar(){
  $("nPed").textContent=n;$("copia").value=code;
  $("qr").innerHTML="";
  if(window.QRCode){new QRCode($("qr"),{text:code,width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}
- var msg="Olá! Fiz o pedido "+n+" de CONTRASTES: "+S.q+" un., frete "+S.frete.nome+", total "+BRL(t)+". Segue o comprovante do Pix. Nome: "+f.nome+".";
- if(CFG.whatsapp){$("wpp").href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(msg);$("wpp").style.display="block";$("semWpp").classList.add("hide")}else{$("wpp").style.display="none";$("semWpp").classList.remove("hide")}
+ var tf=f.tel.length===11?"("+f.tel.slice(0,2)+") "+f.tel.slice(2,7)+"-"+f.tel.slice(7):f.tel.length===10?"("+f.tel.slice(0,2)+") "+f.tel.slice(2,6)+"-"+f.tel.slice(6):f.tel;
+ var end=f.rua+", "+f.num+(f.comp?" - "+f.comp:"");
+ var msg=["*NOVO PEDIDO - CONTRASTES*","Pedido: "+n,"Data: "+new Date().toLocaleString("pt-BR"),"",
+  "*Itens*","CONTRASTES x "+S.q+" - "+BRL(CFG.preco*S.q)+" ("+BRL(CFG.preco)+" cada)",
+  "Frete: "+S.frete.nome+" - "+BRL(S.frete.preco)+" (transporte estimado: "+S.frete.prazo+" dias úteis + "+CFG.prepDias+" de preparação)",
+  "*Total (Pix): "+BRL(t)+"*","",
+  "*Dados do comprador*","Nome: "+f.nome,"E-mail: "+f.email,"Telefone: "+tf,"",
+  "*Endereço de entrega*",end,f.bairro,f.cidade+"/"+f.uf,"CEP: "+$("cep").value,"",
+  "Estou enviando o comprovante do Pix logo abaixo."].join("\n");
+ $("passoWpp").classList.toggle("hide",!CFG.whatsapp);if(CFG.whatsapp){$("wpp").href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(msg);$("wpp").style.display="block";$("semWpp").classList.add("hide")}else{$("wpp").style.display="none";$("semWpp").classList.remove("hide")}
  $("pixBox").classList.remove("hide");$("pixBox").scrollIntoView({behavior:"smooth"});
 }
 function copiar(){var t=$("copia");t.select();try{navigator.clipboard.writeText(t.value)}catch(x){document.execCommand("copy")}}
