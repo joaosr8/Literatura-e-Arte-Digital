@@ -1,8 +1,9 @@
 name: Atualizar notícias
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"   # a cada 30 minutos (o GitHub pode atrasar alguns minutos)
+  # Atualização automática PAUSADA (aba Notícias oculta). Para reativar, remova o "#" das 2 linhas abaixo:
+  # schedule:
+  #   - cron: "*/30 * * * *"
   workflow_dispatch:          # permite rodar manualmente na aba Actions
 
 permissions:

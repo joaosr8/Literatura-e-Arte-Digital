@@ -13,7 +13,7 @@ Portal cultural independente idealizado por Alan Ribeiro, publicado em **literat
 | `/galerias/` e `/galerias/contrastes/` | Galerias de arte e coleção CONTRASTES |
 | `/autores/` e `/autores/alan-ribeiro/` | Diretório e perfil do idealizador |
 | `/conhecimento/` | Conhecimento (linhas editoriais e artigos) |
-| `/noticias/` e `/agenda/` | Notícias e agenda cultural |
+| `/noticias/` e `/agenda/` | **Ocultas por enquanto**: arquivos mantidos, sem link no site, fora do sitemap e com noindex |
 | `/novas-vozes/` | Programa Novas Vozes |
 | `/contato/` | Contato |
 | `/privacidade/`, `/termos/`, `/condicoes-de-compra/` | Páginas legais |
@@ -50,7 +50,9 @@ As imagens ficam em `images/` na raiz (portal) e em `livros/contrastes/images/` 
 - **Artigos e eventos:** blocos em `ARTIGOS` e `EVENTOS`. As páginas mostram a lista automaticamente; sem itens, exibem um aviso.
 - **WhatsApp da landing:** `CFG.whatsapp` (vazio = "WhatsApp em breve").
 
-## Notícias em tempo real (`/noticias/`)
+## Notícias em tempo real (`/noticias/`) — pausadas por enquanto
+
+Para reativar: coloque o link "Notícias e agenda" de volta no menu (`assets/layout.js`, lista `NAV`: `["noticias","Notícias e agenda","noticias/"]`), restaure a seção na página inicial, remova o `noindex` das duas páginas, tire o `Disallow` do `robots.txt`, reponha as duas URLs no `sitemap.xml` e reative o `schedule` em `.github/workflows/noticias.yml`.
 
 Como o site é estático e os navegadores bloqueiam a leitura direta de outros sites, as notícias são coletadas por um robô do GitHub:
 
