@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notícias — Portal LAD</title>
+<meta name="description" content="Seleção de novidades da literatura, das artes visuais e da cultura digital, com link para a fonte original.">
+<meta name="theme-color" content="#081E26">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Notícias — Portal LAD">
+<meta property="og:description" content="Seleção de novidades da literatura, das artes visuais e da cultura digital, com link para a fonte original.">
+<meta property="og:image" content="https://literaturaeartedigital.com.br/images/capa.jpeg">
+<meta property="og:url" content="https://literaturaeartedigital.com.br/noticias/">
+<link rel="canonical" href="https://literaturaeartedigital.com.br/noticias/">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-base="../" data-nav="noticias">
+<div id="site-header"><noscript><nav class="w" aria-label="Principal" style="padding:14px 22px"><a href="../">Início</a> <a href="../sobre/">O projeto</a> <a href="../livros/">Literatura</a> <a href="../galerias/">Galerias</a> <a href="../autores/">Autores</a> <a href="../conhecimento/">Conhecimento</a> <a href="../noticias/">Notícias e agenda</a> <a href="../novas-vozes/">Novas Vozes</a> <a href="../contato/">Contato</a> </nav></noscript></div>
+<main id="conteudo">
+<div class="w pghead"><p class="tag">Notícias e agenda cultural</p><h1>Notícias</h1><p class="lead">Acompanhe uma seleção de novidades do universo da literatura, das artes visuais e da cultura digital. Reunimos indicações de exposições, eventos, lançamentos, cursos e oportunidades para ampliar o acesso à produção cultural.</p></div>
+<section class="sec light"><div class="w"><h2>Onde acompanhar</h2><div class="grid">
+<a class="card" href="https://www.gov.br/cultura/pt-br" target="_blank" rel="noopener"><h3>Ministério da Cultura</h3><p>Notícias, editais e iniciativas culturais.</p><span class="more">Leia na fonte original →</span></a>
+<a class="card" href="https://www.itaucultural.org.br/" target="_blank" rel="noopener"><h3>Itaú Cultural</h3><p>Notícias, agenda, exposições, cursos e enciclopédia.</p><span class="more">Leia na fonte original →</span></a>
+</div>
+<p class="note">Os links levam a sites externos. O LAD não possui parceria institucional com as instituições indicadas.</p></div></section>
+<section class="sec" id="tempo-real"><div class="w"><p class="tag">Em tempo real</p><h2>Notícias da cultura</h2>
+<p class="mut" id="status-noticias" aria-live="polite">Carregando…</p>
+<div class="chips" id="filtro-noticias" role="group" aria-label="Filtrar por fonte"></div>
+<div id="lista-noticias"><noscript><p class="vazio">Ative o JavaScript para ver as notícias.</p></noscript></div>
+<div class="acts"><button type="button" class="btn o" id="mais-noticias" hidden>Mostrar mais notícias</button><a class="btn o" href="../agenda/">Ver a agenda cultural</a></div>
+<p class="note" id="fontes-noticias"></p>
+<p class="note">Seleção automática de fontes externas. Exibimos apenas o título, um breve trecho e o link para a matéria original; o conteúdo pertence aos veículos de origem. O LAD não possui parceria institucional com as fontes.</p></div></section>
+</main>
+<div id="site-footer"></div>
+<script src="../assets/dados.js"></script>
+<script src="../assets/render.js"></script>
+<script src="../assets/layout.js"></script>
+<script src="../data/noticias.js"></script>
+<script src="../assets/noticias.js"></script>
+<script>renderNoticiasTempoReal("lista-noticias","filtro-noticias","status-noticias","mais-noticias","fontes-noticias");</script>
+</body>
+</html>

@@ -3,31 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Livros — Literatura e Arte Digital</title>
-<meta name="description" content="Livros de Alan Ribeiro: romances com sinopse, ficha técnica e compra direta.">
-<meta property="og:title" content="Livros — Literatura e Arte Digital">
-<meta property="og:description" content="Livros de Alan Ribeiro: romances com sinopse, ficha técnica e compra direta.">
-<meta property="og:image" content="https://literaturaeartedigital.com.br/livros/contrastes/images/capa.jpeg">
+<title>Literatura — Portal LAD</title>
+<meta name="description" content="Livros e textos de autores participantes do Portal LAD, com informações para leitura e aquisição. Conheça CONTRASTES, de Alan Ribeiro.">
+<meta name="theme-color" content="#081E26">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Literatura — Portal LAD">
+<meta property="og:description" content="Livros e textos de autores participantes do Portal LAD, com informações para leitura e aquisição. Conheça CONTRASTES, de Alan Ribeiro.">
+<meta property="og:image" content="https://literaturaeartedigital.com.br/images/capa.jpeg">
 <meta property="og:url" content="https://literaturaeartedigital.com.br/livros/">
 <link rel="canonical" href="https://literaturaeartedigital.com.br/livros/">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
-<header class="top"><div class="w bar"><a class="brand" href="../">LITERATURA <i>&amp;</i> ARTE DIGITAL</a><nav><a href="../livros/">Livros</a><a href="../artes/">Artes</a><a href="../#sobre">O autor</a></nav></div></header>
-<main>
-<div class="w pg"><h1>Livros</h1><p>Os romances de Alan Ribeiro. Cada livro tem sua própria página, com sinopse, ficha técnica e compra direta.</p></div>
-<section class="w" style="border-top:0;padding-top:20px"><div class="lista" id="livros"></div>
-<p class="vazio" style="margin-top:20px">Novos livros em breve.</p></section>
+<body data-base="../" data-nav="literatura">
+<div id="site-header"><noscript><nav class="w" aria-label="Principal" style="padding:14px 22px"><a href="../">Início</a> <a href="../sobre/">O projeto</a> <a href="../livros/">Literatura</a> <a href="../galerias/">Galerias</a> <a href="../autores/">Autores</a> <a href="../conhecimento/">Conhecimento</a> <a href="../noticias/">Notícias e agenda</a> <a href="../novas-vozes/">Novas Vozes</a> <a href="../contato/">Contato</a> </nav></noscript></div>
+<main id="conteudo">
+<div class="w pghead"><p class="tag">Literatura</p><h1>Livros e textos</h1><p class="lead">A literatura permite revisitar experiências, formular perguntas e conhecer outras perspectivas sobre o mundo. Nesta seção, você encontra livros e textos de autores participantes do LAD, seus processos de criação e informações para leitura e aquisição.</p></div>
+<section class="w" style="padding-bottom:70px"><div id="lista-livros"></div>
+<p class="note">Os dados finais da edição, como disponibilidade e prazos, são confirmados na página de cada livro.</p></section>
 </main>
-<footer><div class="w">
-<p><b>Literatura e Arte Digital</b> · Alan Ribeiro</p>
-<p><a class="igl" href="https://www.instagram.com/literaturaeartedigital/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> @literaturaeartedigital</a></p>
-<p>Atendimento por WhatsApp: em breve.</p>
-<p>© 2026 Literatura e Arte Digital. Textos, capas e obras pertencem a Alan Ribeiro.</p>
-<p>Criação e design do site: <b>João Silva Ribeiro</b> · <a href="https://github.com/joaosr8" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/joaosr8/" target="_blank" rel="noopener">LinkedIn</a></p>
-</div></footer>
-<script src="../assets/catalogo.js"></script>
-<script src="../assets/site.js"></script>
-<script>lista("livros",LIVROS,"../","Em breve.");</script>
+<div id="site-footer"></div>
+<script src="../assets/dados.js"></script>
+<script src="../assets/render.js"></script>
+<script src="../assets/layout.js"></script>
+<script>renderLivros("lista-livros");</script>
 </body>
 </html>
