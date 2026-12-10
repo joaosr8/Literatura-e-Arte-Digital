@@ -184,7 +184,8 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font:14p
 <script>
 // ===== CONFIGURAÇÃO: o vendedor edita só este bloco =====
 var CFG={
- preco:6990,            // em centavos (R$ 69,90)
+ preco:6990,            // preço de venda em centavos (R$ 69,90)
+ cupom:{codigo:"LANÇAMENTO",desconto:3000,ativo:true},  // desconto por exemplar, em centavos (R$ 30,00). ativo:false volta ao preço cheio
  estoque:40,
  prepDias:3,
  cepOrigem:"57036480",
@@ -204,7 +205,7 @@ var S={q:1,frete:null,cotacao:0};
 var BRL=function(c){return (c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})};
 
 function init(){
- $("precoHero").textContent=BRL(CFG.preco);
+ $("precoHero").innerHTML=desc()?'<s style="font-size:20px;font-weight:400;color:var(--mut)">'+BRL(CFG.preco)+'</s> '+BRL(unit())+'<div style="font:600 14px system-ui,sans-serif;color:var(--ac);margin-top:4px">Cupom '+esc(CFG.cupom.codigo)+': '+BRL(desc())+' de desconto'+'</div>':BRL(CFG.preco);
  $("prep").textContent=CFG.prepDias;
  document.querySelectorAll(".prepx").forEach(function(e){e.textContent=CFG.prepDias});
  var par=function(t){return t.split("\n").map(function(p){return "<p>"+p+"</p>"}).join("")};$("sinopseTxt").innerHTML=par(CFG.sinopse);$("bioTxt").innerHTML=par(CFG.bio);
@@ -241,6 +242,7 @@ function buscarCep(c){
   check();
  });
 }
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function qtd(d){var n=S.q+d;if(n<1)n=1;if(n>CFG.estoque){n=CFG.estoque;}if(n>10)n=10;S.q=n;$("q").textContent=n;
  if(S.cotacao){calcFrete()}else resumo()}
 
@@ -260,9 +262,11 @@ function calcFrete(){
 }
 function escolher(id){S.frete=S.ops.filter(function(o){return o.id===id})[0];
  document.querySelectorAll(".op").forEach(function(e){e.classList.toggle("sel",e.querySelector("input").checked)});resumo()}
-function total(){return CFG.preco*S.q+(S.frete?S.frete.preco:0)}
+function desc(){return CFG.cupom&&CFG.cupom.ativo?CFG.cupom.desconto:0}
+function unit(){return CFG.preco-desc()}
+function total(){return unit()*S.q+(S.frete?S.frete.preco:0)}
 function resumo(){
- $("resumo").innerHTML='<h3>Resumo</h3><div><span>'+S.q+' × CONTRASTES</span><span>'+BRL(CFG.preco*S.q)+'</span></div><div><span>Frete'+(S.frete?' ('+S.frete.nome.split(" ")[0]+')':'')+'</span><span>'+(S.frete?BRL(S.frete.preco):'informe o CEP')+'</span></div><div class="t"><span>Total</span><span>'+BRL(total())+'</span></div>';
+ $("resumo").innerHTML='<h3>Resumo</h3><div><span>'+S.q+' × CONTRASTES</span><span>'+BRL(CFG.preco*S.q)+'</span></div>'+(desc()?'<div><span>Cupom '+esc(CFG.cupom.codigo)+'</span><span>− '+BRL(desc()*S.q)+'</span></div>':'')+'<div><span>Frete'+(S.frete?' ('+S.frete.nome.split(" ")[0]+')':'')+'</span><span>'+(S.frete?BRL(S.frete.preco):'informe o CEP')+'</span></div><div class="t"><span>Total</span><span>'+BRL(total())+'</span></div>';
 }
 
 // ===== Pix copia e cola (BR Code estático) =====
@@ -298,7 +302,7 @@ function gerar(){
  var tf=f.tel.length===11?"("+f.tel.slice(0,2)+") "+f.tel.slice(2,7)+"-"+f.tel.slice(7):f.tel.length===10?"("+f.tel.slice(0,2)+") "+f.tel.slice(2,6)+"-"+f.tel.slice(6):f.tel;
  var end=f.rua+", "+f.num+(f.comp?" - "+f.comp:"");
  var msg=["*NOVO PEDIDO - CONTRASTES*","Pedido: "+n,"Data: "+new Date().toLocaleString("pt-BR"),"",
-  "*Itens*","CONTRASTES x "+S.q+" - "+BRL(CFG.preco*S.q)+" ("+BRL(CFG.preco)+" cada)",
+  "*Itens*","CONTRASTES x "+S.q+" - "+BRL(CFG.preco*S.q)+" ("+BRL(CFG.preco)+" cada)",desc()?"Cupom "+CFG.cupom.codigo+": - "+BRL(desc()*S.q)+" (livro a "+BRL(unit())+" cada)":"",
   "Frete: "+S.frete.nome+" - "+BRL(S.frete.preco)+" (transporte estimado: "+S.frete.prazo+" dias úteis + "+CFG.prepDias+" de preparação)",
   "*Total (Pix): "+BRL(t)+"*","",
   "*Dados do comprador*","Nome: "+f.nome,"E-mail: "+f.email,"Telefone: "+tf,"",
